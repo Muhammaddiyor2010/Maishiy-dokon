@@ -3,438 +3,349 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Divine Tech - Masihiy Texnikalar</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Vue 3 CDN -->
+    <title>Maishiy Texnika Do'koni</title>
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-    <style>
-        /* Custom CSS for special effects that can't be replicated with Tailwind */
-        :root {
-            --gold: linear-gradient(135deg, #FFD700, #FFA500, #FFD700);
-            --royal-purple: #6B46C1;
-            --deep-purple: #4C1D95;
-            --light-gold: #FEF3C7;
-            --dark-bg: #0F0F1E;
-            --card-bg: rgba(17, 17, 34, 0.95);
-        }
-
-        /* Animated background particles */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: 
-                radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, rgba(107, 70, 193, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 40% 20%, rgba(255, 165, 0, 0.05) 0%, transparent 50%);
-            animation: float 20s ease-in-out infinite;
-            pointer-events: none;
-            z-index: 1;
-        }
-
-        @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(1deg); }
-        }
-
-        /* Logo animations */
-        .logo::before {
-            content: '✞';
-            font-size: 2rem;
-            animation: rotate 4s linear infinite;
-        }
-
-        @keyframes rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes glow {
-            0%, 100% { filter: brightness(1); }
-            50% { filter: brightness(1.2); }
-        }
-
-        @keyframes shimmer {
-            0% { background-position: -100% 0; }
-            100% { background-position: 100% 0; }
-        }
-
-        /* Category card hover effects */
-        .category-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255, 215, 0, 0.1) 0%, transparent 70%);
-            opacity: 0;
-            transition: opacity 0.4s;
-            pointer-events: none;
-        }
-
-        .category-card:hover::before {
-            opacity: 1;
-        }
-
-        /* Product card animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#1e40af',
+                        accent: '#f59e0b'
+                    }
+                }
             }
         }
-
-        .product-image::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-            transform: rotate(45deg);
-            animation: shine 3s infinite;
-        }
-
-        @keyframes shine {
-            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
-            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
-        }
-
-        /* Buy button ripple effect */
-        .buy-btn::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            background: rgba(255, 255, 255, 0.3);
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            transition: width 0.6s, height 0.6s;
-        }
-
-        .buy-btn:hover::before {
-            width: 300px;
-            height: 300px;
-        }
-
-        /* Loading animation */
-        @keyframes spin {
-            to { transform: rotate(360deg); }
-        }
-
-        /* Custom gradient text */
-        .gradient-text {
-            background: linear-gradient(135deg, #FFD700, #FFF, #FFA500);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-size: 200% 200%;
-            animation: shimmer 3s linear infinite;
-        }
-
-        .gold-text {
-            background: var(--gold);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Custom borders */
-        .gold-border {
-            border: 2px solid transparent;
-            background-clip: padding-box;
-            border-image: linear-gradient(135deg, #FFD700, #FFA500) 1;
-        }
-
-        .gold-border-bottom {
-            border-bottom: 2px solid transparent;
-            background-clip: padding-box;
-            border-image: linear-gradient(90deg, #FFD700, #FFA500, #FFD700) 1;
-        }
-
-        /* Enhanced animations */
-        @keyframes slideInUp {
-            from {
-                opacity: 0;
-                transform: translateY(50px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        @keyframes pulse {
-            0%, 100% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.05);
-            }
-        }
-
-        @keyframes bounce {
-            0%, 20%, 53%, 80%, 100% {
-                transform: translate3d(0,0,0);
-            }
-            40%, 43% {
-                transform: translate3d(0, -8px, 0);
-            }
-            70% {
-                transform: translate3d(0, -4px, 0);
-            }
-            90% {
-                transform: translate3d(0, -2px, 0);
-            }
-        }
-
-        /* Pagination styles */
-        .pagination-btn {
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .pagination-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.3);
-        }
-
-        .pagination-btn.active {
-            background: linear-gradient(135deg, #FFD700, #FFA500);
-            color: #1a1a1a;
-            transform: scale(1.1);
-        }
-
-        /* Enhanced product cards */
-        .product-card {
-            backdrop-filter: blur(10px);
-            background: rgba(17, 17, 34, 0.8);
-            border: 1px solid rgba(255, 215, 0, 0.2);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .product-card:hover {
-            background: rgba(17, 17, 34, 0.95);
-            border-color: rgba(255, 215, 0, 0.6);
-            transform: translateY(-8px) scale(1.02);
-            box-shadow: 0 25px 50px rgba(255, 215, 0, 0.2);
-        }
-
-        /* Loading states */
-        .loading-shimmer {
-            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-            background-size: 200% 100%;
-            animation: shimmer 1.5s infinite;
-        }
-
-        /* Enhanced category cards */
-        .category-card {
-            backdrop-filter: blur(15px);
-            background: rgba(107, 70, 193, 0.1);
-            border: 1px solid rgba(255, 215, 0, 0.3);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .category-card:hover {
-            background: rgba(255, 215, 0, 0.1);
-            border-color: rgba(255, 215, 0, 0.6);
-            transform: translateY(-5px) scale(1.05);
-        }
-
-        .category-card.active {
-            background: rgba(255, 215, 0, 0.2);
-            border-color: rgba(255, 215, 0, 0.8);
-            transform: scale(1.05);
-            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.3);
-        }
-    </style>
+    </script>
 </head>
-<body class="font-sans bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white min-h-screen overflow-x-hidden relative">
+<body class="bg-gray-50">
     <div id="app">
-    <!-- Header -->
-        <header class="bg-gradient-to-r from-slate-800/95 to-purple-800/95 backdrop-blur-2xl p-6 fixed w-full top-0 z-50 shadow-2xl shadow-yellow-500/20 gold-border-bottom">
-            <div class="max-w-7xl mx-auto flex justify-between items-center">
-                <div class="logo text-5xl font-bold gold-text flex items-center gap-4 animate-pulse">
-                    <span class="text-4xl">✞</span>
-                    Divine Tech
+        <!-- Header -->
+        <header class="bg-white shadow-lg sticky top-0 z-50">
+            <div class="container mx-auto px-4 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-home text-3xl text-primary"></i>
+                        <h1 class="text-2xl font-bold text-gray-800">Maishiy Texnika</h1>
+                    </div>
+                    <nav class="hidden md:flex space-x-6">
+                        <a href="#home" class="text-gray-600 hover:text-primary transition-colors">Bosh sahifa</a>
+                        <a href="#products" class="text-gray-600 hover:text-primary transition-colors">Mahsulotlar</a>
+                        <a href="#about" class="text-gray-600 hover:text-primary transition-colors">Biz haqimizda</a>
+                        <a href="#contact" class="text-gray-600 hover:text-primary transition-colors">Aloqa</a>
+                    </nav>
+                    <div class="flex items-center space-x-4">
+                        <button @click="openCartModal" class="relative p-2 text-gray-600 hover:text-primary">
+                            <i class="fas fa-shopping-cart text-xl"></i>
+                            <span v-if="cart.length > 0" class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">{{ cart.length }}</span>
+                        </button>
+                        <button @click="toggleMobileMenu" class="md:hidden p-2 text-gray-600">
+                            <i class="fas fa-bars text-xl"></i>
+                        </button>
+                    </div>
                 </div>
-                <nav class="hidden md:block">
-                    <ul class="flex gap-8 list-none">
-                        <li><a href="#home" class="text-white no-underline text-lg font-medium transition-all duration-300 relative px-6 py-3 rounded-full hover:text-yellow-400 hover:-translate-y-1 hover:bg-yellow-400/10 hover:shadow-lg hover:shadow-yellow-400/20">Bosh sahifa</a></li>
-                        <li><a href="#categories" class="text-white no-underline text-lg font-medium transition-all duration-300 relative px-6 py-3 rounded-full hover:text-yellow-400 hover:-translate-y-1 hover:bg-yellow-400/10 hover:shadow-lg hover:shadow-yellow-400/20">Kategoriyalar</a></li>
-                        <li><a href="#products" class="text-white no-underline text-lg font-medium transition-all duration-300 relative px-6 py-3 rounded-full hover:text-yellow-400 hover:-translate-y-1 hover:bg-yellow-400/10 hover:shadow-lg hover:shadow-yellow-400/20">Mahsulotlar</a></li>
-                        <li><a href="#contact" class="text-white no-underline text-lg font-medium transition-all duration-300 relative px-6 py-3 rounded-full hover:text-yellow-400 hover:-translate-y-1 hover:bg-yellow-400/10 hover:shadow-lg hover:shadow-yellow-400/20">Aloqa</a></li>
-                </ul>
-            </nav>
-                <button class="md:hidden text-white text-2xl hover:text-yellow-400 transition-colors">
-                    ☰
+                <!-- Mobile Menu -->
+                <div v-show="mobileMenuOpen" class="md:hidden mt-4 pb-4 border-t">
+                    <nav class="flex flex-col space-y-2 pt-4">
+                        <a href="#home" class="text-gray-600 hover:text-primary transition-colors">Bosh sahifa</a>
+                        <a href="#products" class="text-gray-600 hover:text-primary transition-colors">Mahsulotlar</a>
+                        <a href="#about" class="text-gray-600 hover:text-primary transition-colors">Biz haqimizda</a>
+                        <a href="#contact" class="text-gray-600 hover:text-primary transition-colors">Aloqa</a>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section id="home" class="bg-gradient-to-r from-primary to-secondary text-white py-20">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-5xl font-bold mb-6">Eng yaxshi maishiy texnika</h2>
+                <p class="text-xl mb-8 max-w-2xl mx-auto">Uy va ofis uchun barcha kerakli texnika mahsulotlarini toping. Sifatli va arzon narxlarda!</p>
+                <button class="bg-accent hover:bg-yellow-500 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors">
+                    Mahsulotlarni ko'rish
                 </button>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h3 class="text-3xl font-bold text-center mb-12 text-gray-800">Kategoriyalar</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div v-for="category in categories" :key="category.id" @click="openCategoryModal(category)" class="text-center p-6 bg-gray-50 rounded-lg hover:shadow-lg transition-shadow cursor-pointer">
+                        <i :class="category.icon" class="text-4xl text-primary mb-4"></i>
+                        <h4 class="font-semibold text-gray-800">{{ category.name }}</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Modal -->
+        <div v-if="showModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4" @click="closeModal">
+            <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto" @click.stop>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-800">{{ selectedCategory?.name }} mahsulotlari</h3>
+                        <button @click="closeModal" class="text-gray-500 hover:text-gray-700 text-2xl">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div v-for="product in getCategoryProducts(selectedCategory?.id)" :key="product.id" class="bg-gray-50 rounded-lg p-4 hover:shadow-md transition-shadow">
+                            <div class="h-32 bg-white rounded-lg flex items-center justify-center mb-4">
+                                <i :class="product.icon" class="text-4xl text-gray-400"></i>
+                            </div>
+                            <h4 class="font-semibold text-gray-800 mb-2">{{ product.name }}</h4>
+                            <p class="text-gray-600 text-sm mb-3">{{ product.description }}</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-xl font-bold text-primary">{{ product.price }} so'm</span>
+                                <button @click="addToCart(product)" class="bg-primary hover:bg-secondary text-white px-3 py-2 rounded-lg transition-colors text-sm">
+                                    <i class="fas fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-    </header>
 
-    <!-- Hero Section -->
-        <section class="mt-24 pt-20 pb-16 px-8 text-center relative z-10 bg-gradient-to-b from-transparent to-slate-900/50">
-            <div class="max-w-6xl mx-auto">
-                <h1 class="text-7xl md:text-8xl mb-6 gradient-text font-black leading-tight">
-                    Masihiy Texnikalar
-                </h1>
-                <p class="text-2xl md:text-3xl text-yellow-100 mb-12 opacity-90 font-light leading-relaxed">
-                    Ruhiy hayotingizni boyitadigan zamonaviy texnologiyalar
-                </p>
-                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
-                    <button class="bg-gradient-to-r from-yellow-400 to-orange-400 text-slate-900 px-8 py-4 rounded-full text-xl font-bold hover:scale-105 hover:shadow-2xl hover:shadow-yellow-500/40 transition-all duration-300">
-                        Mahsulotlarni ko'rish
-                    </button>
-                    <button class="border-2 border-yellow-400 text-yellow-400 px-8 py-4 rounded-full text-xl font-bold hover:bg-yellow-400 hover:text-slate-900 transition-all duration-300">
-                        Batafsil ma'lumot
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Categories Section -->
-        <section class="max-w-7xl mx-auto p-8 relative z-10" id="categories">
-            <div class="text-center mb-16">
-                <h2 class="text-5xl md:text-6xl font-black mb-6 gold-text">
-                    Mahsulot Kategoriyalari
-                </h2>
-                <p class="text-xl text-yellow-100 opacity-80 max-w-3xl mx-auto">
-                    Ruhiy hayotingizni boyitadigan turli xil texnologik yechimlar
-                </p>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 mb-16">
-                <div 
-                    v-for="category in categories" 
-                    :key="category.id"
-                    @click="selectCategory(category.id)"
-                    :class="[
-                        'category-card p-6 rounded-3xl cursor-pointer transition-all duration-500 relative overflow-hidden group',
-                        selectedCategory === category.id ? 'active' : ''
-                    ]"
-                >
-                    <div class="text-center">
-                        <div class="text-6xl mb-4 gold-text group-hover:animate-bounce">{{ category.icon }}</div>
-                        <h3 class="text-xl font-bold text-yellow-400 mb-2">{{ category.name }}</h3>
-                        <p class="text-yellow-100 opacity-80 text-sm">{{ category.count }} ta mahsulot</p>
+        <!-- Cart Modal -->
+        <div v-if="showCartModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4" @click="closeCartModal">
+            <div class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto" @click.stop>
+                <div class="p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-800">Savat</h3>
+                        <button @click="closeCartModal" class="text-gray-500 hover:text-gray-700 text-2xl">
+                            <i class="fas fa-times"></i>
+                        </button>
                     </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Products Section -->
-        <section class="max-w-7xl mx-auto p-8 relative z-10" id="products">
-            <div class="text-center mb-16">
-                <h2 class="text-5xl md:text-6xl font-black mb-6 gold-text">
-                    Mahsulotlar
-                </h2>
-                <p class="text-xl text-yellow-100 opacity-80 max-w-3xl mx-auto mb-8">
-                    {{ selectedCategory === 'all' ? 'Barcha mahsulotlar' : categories.find(c => c.id === selectedCategory)?.name }} - {{ paginatedProducts.length }} ta mahsulot
-                </p>
-            </div>
-
-            <!-- Products Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8 mb-12">
-                <div 
-                    v-for="product in paginatedProducts" 
-                    :key="product.id"
-                    class="product-card rounded-3xl overflow-hidden transition-all duration-500 relative group"
-                >
-                    <div class="product-image w-full h-72 bg-gradient-to-br from-purple-600 via-purple-700 to-purple-800 flex items-center justify-center text-7xl relative overflow-hidden">
-                        <div class="absolute inset-0 bg-gradient-to-br from-yellow-400/20 to-orange-400/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                        {{ product.icon }}
-                        <span v-if="product.badge" class="absolute top-4 right-4 bg-gradient-to-r from-yellow-400 to-orange-400 text-slate-900 px-4 py-2 rounded-full font-bold text-sm shadow-xl shadow-yellow-500/40 animate-pulse">
-                            {{ product.badge }}
-                        </span>
+                    
+                    <div v-if="cart.length === 0" class="text-center py-8">
+                        <i class="fas fa-shopping-cart text-6xl text-gray-300 mb-4"></i>
+                        <p class="text-gray-500 text-lg">Savat bo'sh</p>
                     </div>
-                    <div class="p-8 bg-slate-800/90 backdrop-blur-sm">
-                        <h3 class="text-2xl font-bold mb-4 gold-text group-hover:text-yellow-300 transition-colors">{{ product.name }}</h3>
-                        <p class="text-yellow-100 mb-6 leading-relaxed opacity-90 text-sm">{{ product.description }}</p>
-                        <ul class="list-none mb-6 space-y-2">
-                            <li v-for="feature in product.features" :key="feature" class="text-yellow-100 text-sm pl-6 relative before:content-['✓'] before:absolute before:left-0 before:text-yellow-400 before:font-bold">
-                                {{ feature }}
-                            </li>
-                        </ul>
-                        <div class="flex justify-between items-center pt-6 border-t border-yellow-400/20">
-                            <span class="text-3xl font-bold gold-text">{{ product.price }}</span>
-                            <button class="buy-btn bg-gradient-to-r from-yellow-400 to-orange-400 text-slate-900 border-none px-6 py-3 rounded-full text-base font-bold cursor-pointer transition-all duration-300 relative overflow-hidden hover:scale-105 hover:shadow-xl hover:shadow-yellow-500/40">
-                                {{ product.buttonText }}
+                    
+                    <div v-else>
+                        <div class="space-y-4 mb-6">
+                            <div v-for="(item, index) in cart" :key="index" class="flex items-center justify-between p-4 bg-gray-50 rounded-lg">
+                                <div class="flex items-center space-x-4">
+                                    <i :class="item.icon" class="text-2xl text-gray-400"></i>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">{{ item.name }}</h4>
+                                        <p class="text-gray-600 text-sm">{{ item.description }}</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <span class="text-lg font-bold text-primary">{{ item.price }} so'm</span>
+                                    <button @click="removeFromCart(index)" class="text-red-500 hover:text-red-700">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t pt-4">
+                            <div class="flex justify-between items-center mb-4">
+                                <span class="text-xl font-bold">Jami:</span>
+                                <span class="text-2xl font-bold text-primary">{{ getTotalPrice() }} so'm</span>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                <input v-model="customerInfo.name" type="text" placeholder="Ismingiz" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" required>
+                                <input v-model="customerInfo.phone" type="tel" placeholder="Telefon raqam" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" required>
+                                <textarea v-model="customerInfo.address" placeholder="Manzil" rows="2" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" required></textarea>
+                            </div>
+                            
+                            <button @click="sendTelegram" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg transition-colors mt-4">
+                                <i class="fab fa-telegram mr-2"></i>
+                                Buyurtma berish
                             </button>
-                </div>
+                        </div>
                     </div>
                 </div>
             </div>
+        </div>
 
-            <!-- Pagination -->
-            <div v-if="totalPages > 1" class="flex justify-center items-center gap-4 mb-8">
-                <button 
-                    @click="goToPage(currentPage - 1)"
-                    :disabled="currentPage === 1"
-                    class="pagination-btn px-4 py-2 rounded-full bg-slate-800/50 text-white border border-yellow-400/30 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-yellow-400/10"
-                >
-                    ← Oldingi
-                </button>
-                
-                <div class="flex gap-2">
-                    <button 
-                        v-for="page in visiblePages" 
-                        :key="page"
-                        @click="goToPage(page)"
-                        :class="[
-                            'pagination-btn w-12 h-12 rounded-full font-bold transition-all duration-300',
-                            page === currentPage 
-                                ? 'active' 
-                                : 'bg-slate-800/50 text-white border border-yellow-400/30 hover:bg-yellow-400/10'
-                        ]"
-                    >
-                        {{ page }}
-                    </button>
+        <!-- Products -->
+        <section id="products" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <h3 class="text-3xl font-bold text-center mb-12 text-gray-800">Mashhur mahsulotlar</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <div v-for="product in products" :key="product.id" class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                        <div class="h-48 bg-gray-200 flex items-center justify-center">
+                            <i :class="product.icon" class="text-6xl text-gray-400"></i>
+                        </div>
+                        <div class="p-4">
+                            <h4 class="font-semibold text-gray-800 mb-2">{{ product.name }}</h4>
+                            <p class="text-gray-600 text-sm mb-3">{{ product.description }}</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-2xl font-bold text-primary">{{ product.price }} so'm</span>
+                                <button @click="addToCart(product)" class="bg-primary hover:bg-secondary text-white px-4 py-2 rounded-lg transition-colors">
+                                    <i class="fas fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                
-                <button 
-                    @click="goToPage(currentPage + 1)"
-                    :disabled="currentPage === totalPages"
-                    class="pagination-btn px-4 py-2 rounded-full bg-slate-800/50 text-white border border-yellow-400/30 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-yellow-400/10"
-                >
-                    Keyingi →
-                </button>
             </div>
+        </section>
 
-            <!-- Page Info -->
-            <div class="text-center text-yellow-100 opacity-70">
-                Sahifa {{ currentPage }} / {{ totalPages }} ({{ filteredProducts.length }} ta mahsulot)
+        <!-- Features -->
+        <section class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h3 class="text-3xl font-bold text-center mb-12 text-gray-800">Nima uchun bizni tanlash kerak?</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="bg-primary text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-shipping-fast text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-2">Tez yetkazib berish</h4>
+                        <p class="text-gray-600">Toshkent bo'ylab 24 soat ichida bepul yetkazib beramiz</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-primary text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-shield-alt text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-2">Kafolat</h4>
+                        <p class="text-gray-600">Barcha mahsulotlarimiz 2 yil kafolat bilan</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-primary text-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-headset text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-2">24/7 qo'llab-quvvatlash</h4>
+                        <p class="text-gray-600">Har doim sizga yordam berishga tayyormiz</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="py-16 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h3 class="text-3xl font-bold mb-8 text-gray-800">Biz haqimizda</h3>
+                    <p class="text-lg text-gray-600 mb-8">
+                        10 yildan ortiq tajribaga ega bo'lgan maishiy texnika do'konimizda sizga eng yaxshi mahsulotlarni taklif qilamiz. 
+                        Bizning maqsadimiz - mijozlarimizga sifatli va arzon narxlarda maishiy texnika mahsulotlarini taqdim etish.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-primary mb-2">1000+</div>
+                            <div class="text-gray-600">Mamnun mijozlar</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-primary mb-2">500+</div>
+                            <div class="text-gray-600">Mahsulot turlari</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-primary mb-2">10+</div>
+                            <div class="text-gray-600">Yil tajriba</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <h3 class="text-3xl font-bold text-center mb-12 text-gray-800">Biz bilan bog'laning</h3>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div>
+                        <h4 class="text-xl font-semibold mb-6">Aloqa ma'lumotlari</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-phone text-primary mr-3"></i>
+                                <span>+998 90 123 45 67</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-primary mr-3"></i>
+                                <span>info@maishiytexnika.uz</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-map-marker-alt text-primary mr-3"></i>
+                                <span>Toshkent shahar, Chilonzor tumani</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-clock text-primary mr-3"></i>
+                                <span>Dushanba - Yakshanba: 9:00 - 21:00</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-xl font-semibold mb-6">Xabar yuborish</h4>
+                        <form @submit.prevent="submitForm" class="space-y-4">
+                            <input v-model="form.name" type="text" placeholder="Ismingiz" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" required>
+                            <input v-model="form.email" type="email" placeholder="Email" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" required>
+                            <input v-model="form.phone" type="tel" placeholder="Telefon raqam" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" required>
+                            <textarea v-model="form.message" placeholder="Xabaringiz" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:border-primary" required></textarea>
+                            <button type="submit" class="w-full bg-primary hover:bg-secondary text-white font-bold py-3 px-6 rounded-lg transition-colors">
+                                Xabar yuborish
+                            </button>
+                        </form>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- Footer -->
-        <footer class="bg-gradient-to-r from-slate-800/98 to-purple-800/98 p-16 mt-20 text-center gold-border-bottom relative z-10">
-            <div class="max-w-6xl mx-auto">
-                <div class="mb-12">
-                    <h3 class="text-4xl font-bold gold-text mb-6">Divine Tech</h3>
-                    <p class="text-xl text-yellow-100 opacity-80 max-w-2xl mx-auto">
-                        Ruhiy hayotingizni boyitadigan zamonaviy texnologiyalar bilan
-                    </p>
+        <footer class="bg-gray-800 text-white py-12">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-4">
+                            <i class="fas fa-home text-2xl text-primary"></i>
+                            <h4 class="text-xl font-bold">Maishiy Texnika</h4>
+                        </div>
+                        <p class="text-gray-400">Sifatli maishiy texnika mahsulotlarini arzon narxlarda taqdim etamiz.</p>
+                    </div>
+                    <div>
+                        <h5 class="font-semibold mb-4">Tez havolalar</h5>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#home" class="hover:text-white transition-colors">Bosh sahifa</a></li>
+                            <li><a href="#products" class="hover:text-white transition-colors">Mahsulotlar</a></li>
+                            <li><a href="#about" class="hover:text-white transition-colors">Biz haqimizda</a></li>
+                            <li><a href="#contact" class="hover:text-white transition-colors">Aloqa</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="font-semibold mb-4">Kategoriyalar</h5>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="#" class="hover:text-white transition-colors">Sovutgichlar</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Kir yuvish mashinalari</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Televizorlar</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Konditsionerlar</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="font-semibold mb-4">Ijtimoiy tarmoqlar</h5>
+                        <div class="flex space-x-4">
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                <i class="fab fa-facebook text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                <i class="fab fa-instagram text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                <i class="fab fa-telegram text-xl"></i>
+                            </a>
+                            <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                                <i class="fab fa-youtube text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div class="flex justify-center gap-8 my-12">
-                    <a href="#" class="text-yellow-400 text-4xl transition-all duration-300 hover:scale-125 hover:rotate-12 hover:text-orange-400 hover:drop-shadow-lg">📧</a>
-                    <a href="#" class="text-yellow-400 text-4xl transition-all duration-300 hover:scale-125 hover:rotate-12 hover:text-orange-400 hover:drop-shadow-lg">📱</a>
-                    <a href="#" class="text-yellow-400 text-4xl transition-all duration-300 hover:scale-125 hover:rotate-12 hover:text-orange-400 hover:drop-shadow-lg">🌐</a>
-                    <a href="#" class="text-yellow-400 text-4xl transition-all duration-300 hover:scale-125 hover:rotate-12 hover:text-orange-400 hover:drop-shadow-lg">📞</a>
-                </div>
-                <div class="border-t border-yellow-400/20 pt-8">
-                    <p class="text-yellow-100 opacity-80 text-lg">&copy; 2024 Divine Tech. Barcha huquqlar himoyalangan.</p>
+                <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                    <p>&copy; 2024 Maishiy Texnika. Barcha huquqlar himoyalangan.</p>
                 </div>
             </div>
         </footer>
-            </div>
+    </div>
 
     <script>
         const { createApp } = Vue;
@@ -442,87 +353,245 @@
         createApp({
             data() {
                 return {
-                    selectedCategory: 'all',
-                    currentPage: 1,
-                    itemsPerPage: 8,
+                    mobileMenuOpen: false,
+                    cart: [],
+                    showModal: false,
+                    showCartModal: false,
+                    selectedCategory: null,
+                    customerInfo: {
+                        name: '',
+                        phone: '',
+                        address: ''
+                    },
+                    form: {
+                        name: '',
+                        email: '',
+                        phone: '',
+                        message: ''
+                    },
                     categories: [
-                        { id: 'all', name: 'Barchasi', icon: '🌟', count: 16 },
-                        { id: 'electronics', name: 'Elektronika', icon: '📺', count: 8 },
-                        { id: 'computers', name: 'Kompyuterlar', icon: '💻', count: 4 },
-                        { id: 'home', name: 'Uy Texnikasi', icon: '🏠', count: 4 }
+                        { id: 1, name: 'Sovutgichlar', icon: 'fas fa-snowflake' },
+                        { id: 2, name: 'Kir yuvish', icon: 'fas fa-tshirt' },
+                        { id: 3, name: 'Televizorlar', icon: 'fas fa-tv' },
+                        { id: 4, name: 'Konditsionerlar', icon: 'fas fa-wind' },
+                        { id: 5, name: 'Mikroto\'lqin', icon: 'fas fa-microchip' },
+                        { id: 6, name: 'Changyutgich', icon: 'fas fa-broom' },
+                        { id: 7, name: 'Mixer', icon: 'fas fa-blender' },
+                        { id: 8, name: 'Kofe mashinalari', icon: 'fas fa-coffee' }
                     ],
                     products: [
-                        // Electronics - TVs
-                        { id: 1, category: 'electronics', name: 'Samsung 55" 4K Smart TV', description: 'Zamonaviy 4K Smart televizor, Netflix va YouTube bilan', icon: '📺', price: '$899', badge: 'Yangi', features: ['55" 4K UHD ekran', 'Smart TV funksiyasi', 'HDR10+ qo\'llab-quvvatlash'], buttonText: 'Sotib olish' },
-                        { id: 2, category: 'electronics', name: 'LG 65" OLED TV', description: 'Premium OLED televizor, mukammal qora ranglar', icon: '📺', price: '$1299', badge: 'TOP', features: ['65" OLED ekran', 'Dolby Vision', 'WebOS smart platform'], buttonText: 'Sotib olish' },
-                        { id: 3, category: 'electronics', name: 'Sony 43" LED TV', description: 'Kichik xonalar uchun ideal LED televizor', icon: '📺', price: '$599', badge: null, features: ['43" Full HD ekran', 'Android TV', 'HDR qo\'llab-quvvatlash'], buttonText: 'Sotib olish' },
-                        { id: 4, category: 'electronics', name: 'TCL 50" Roku TV', description: 'Roku platformasi bilan Smart televizor', icon: '📺', price: '$449', badge: 'Chegirma', features: ['50" 4K ekran', 'Roku smart platform', 'Voice remote'], buttonText: 'Sotib olish' },
-                        
-                        // Electronics - Phones
-                        { id: 5, category: 'electronics', name: 'iPhone 15 Pro', description: 'Apple ning eng yangi flagship telefoni', icon: '📱', price: '$999', badge: 'Premium', features: ['A17 Pro chipset', '48MP kamera', 'Titanium korpus'], buttonText: 'Sotib olish' },
-                        { id: 6, category: 'electronics', name: 'Samsung Galaxy S24', description: 'Samsung ning eng yaxshi Android telefoni', icon: '📱', price: '$799', badge: 'Yangi', features: ['Snapdragon 8 Gen 3', '200MP kamera', 'AI funksiyalar'], buttonText: 'Sotib olish' },
-                        { id: 7, category: 'electronics', name: 'Google Pixel 8', description: 'Google AI bilan eng yaxshi kamera telefoni', icon: '📱', price: '$699', badge: null, features: ['Google Tensor G3', '50MP kamera', '7 yil yangilanish'], buttonText: 'Sotib olish' },
-                        { id: 8, category: 'electronics', name: 'OnePlus 12', description: 'Tez zaryadlash va yuqori ishlash', icon: '📱', price: '$649', badge: 'TOP', features: ['Snapdragon 8 Gen 3', '100W zaryadlash', '120Hz ekran'], buttonText: 'Sotib olish' },
-                        
-                        // Computers - Laptops
-                        { id: 9, category: 'computers', name: 'MacBook Pro 16"', description: 'Apple M3 Pro chipset bilan professional noutbuk', icon: '💻', price: '$2499', badge: 'Premium', features: ['M3 Pro chipset', '16" Liquid Retina XDR', '22 soat batareya'], buttonText: 'Sotib olish' },
-                        { id: 10, category: 'computers', name: 'Dell XPS 15', description: 'Windows uchun eng yaxshi premium noutbuk', icon: '💻', price: '$1799', badge: 'Yangi', features: ['Intel i7-13700H', '15.6" 4K OLED', 'RTX 4060 GPU'], buttonText: 'Sotib olish' },
-                        { id: 11, category: 'computers', name: 'ASUS ROG Zephyrus', description: 'O\'yinlar uchun eng yaxshi gaming noutbuk', icon: '💻', price: '$1599', badge: 'Gaming', features: ['AMD Ryzen 9', 'RTX 4070 GPU', '240Hz ekran'], buttonText: 'Sotib olish' },
-                        { id: 12, category: 'computers', name: 'Lenovo ThinkPad X1', description: 'Biznes uchun eng ishonchli noutbuk', icon: '💻', price: '$1399', badge: 'Business', features: ['Intel i7-1365U', '14" 2.8K ekran', 'MIL-STD tested'], buttonText: 'Sotib olish' },
-                        
-                        // Home Appliances - Air Conditioners
-                        { id: 13, category: 'home', name: 'Daikin Inverter AC', description: 'Energiya tejovchi inverter konditsioner', icon: '❄️', price: '$899', badge: 'Energy Saver', features: ['Inverter texnologiya', 'WiFi boshqarish', 'A+ energiya klassi'], buttonText: 'Sotib olish' },
-                        { id: 14, category: 'home', name: 'LG Dual Inverter AC', description: 'Ikki inverter bilan tez sovutish', icon: '❄️', price: '$799', badge: 'Yangi', features: ['Dual Inverter', 'Smart ThinQ', 'Plasmaster ionizer'], buttonText: 'Sotib olish' },
-                        { id: 15, category: 'home', name: 'Samsung Wind-Free AC', description: 'Shamolsiz sovutish texnologiyasi', icon: '❄️', price: '$699', badge: 'Innovation', features: ['Wind-Free cooling', 'Digital Inverter', 'SmartThings app'], buttonText: 'Sotib olish' },
-                        { id: 16, category: 'home', name: 'Carrier Comfort AC', description: 'Ishonchli va uzoq muddatli konditsioner', icon: '❄️', price: '$599', badge: 'Reliable', features: ['Comfort series', 'Auto restart', 'Sleep mode'], buttonText: 'Sotib olish' }
+                        {
+                            id: 1,
+                            name: 'Samsung sovutgich',
+                            description: 'No-frost texnologiyasi, 300L',
+                            price: '4,500,000',
+                            icon: 'fas fa-snowflake'
+                        },
+                        {
+                            id: 2,
+                            name: 'LG kir yuvish mashinasi',
+                            description: '8kg, inverter motor',
+                            price: '3,200,000',
+                            icon: 'fas fa-tshirt'
+                        },
+                        {
+                            id: 3,
+                            name: 'Sony 55" Smart TV',
+                            description: '4K UHD, Android TV',
+                            price: '6,800,000',
+                            icon: 'fas fa-tv'
+                        },
+                        {
+                            id: 4,
+                            name: 'Daikin konditsioner',
+                            description: '12,000 BTU, inverter',
+                            price: '2,900,000',
+                            icon: 'fas fa-wind'
+                        },
+                        {
+                            id: 5,
+                            name: 'Samsung mikroto\'lqin',
+                            description: '25L, grill funksiyasi',
+                            price: '1,500,000',
+                            icon: 'fas fa-microchip'
+                        },
+                        {
+                            id: 6,
+                            name: 'Dyson changyutgich',
+                            description: 'Kuchli so\'ruv, HEPA filtr',
+                            price: '2,100,000',
+                            icon: 'fas fa-broom'
+                        },
+                        {
+                            id: 7,
+                            name: 'Bosch mixer',
+                            description: '1000W, 5 tezlik',
+                            price: '850,000',
+                            icon: 'fas fa-blender'
+                        },
+                        {
+                            id: 8,
+                            name: 'Nespresso kofe mashinasi',
+                            description: 'Kapsula tizimi, 19 bar',
+                            price: '1,800,000',
+                            icon: 'fas fa-coffee'
+                        }
                     ]
                 }
             },
-            computed: {
-                filteredProducts() {
-                    if (this.selectedCategory === 'all') {
-                        return this.products;
-                    }
-                    return this.products.filter(product => product.category === this.selectedCategory);
-                },
-                totalPages() {
-                    return Math.ceil(this.filteredProducts.length / this.itemsPerPage);
-                },
-                paginatedProducts() {
-                    const start = (this.currentPage - 1) * this.itemsPerPage;
-                    const end = start + this.itemsPerPage;
-                    return this.filteredProducts.slice(start, end);
-                },
-                visiblePages() {
-                    const pages = [];
-                    const maxVisible = 5;
-                    let start = Math.max(1, this.currentPage - Math.floor(maxVisible / 2));
-                    let end = Math.min(this.totalPages, start + maxVisible - 1);
-                    
-                    if (end - start + 1 < maxVisible) {
-                        start = Math.max(1, end - maxVisible + 1);
-                    }
-                    
-                    for (let i = start; i <= end; i++) {
-                        pages.push(i);
-                    }
-                    return pages;
-                }
-            },
             methods: {
-                selectCategory(categoryId) {
-                    this.selectedCategory = categoryId;
-                    this.currentPage = 1; // Reset to first page when changing category
+                toggleMobileMenu() {
+                    this.mobileMenuOpen = !this.mobileMenuOpen;
                 },
-                goToPage(page) {
-                    if (page >= 1 && page <= this.totalPages) {
-                        this.currentPage = page;
-                        // Smooth scroll to products section
-                        document.getElementById('products').scrollIntoView({ 
-                            behavior: 'smooth',
-                            block: 'start'
-                        });
+                openCategoryModal(category) {
+                    this.selectedCategory = category;
+                    this.showModal = true;
+                },
+                closeModal() {
+                    this.showModal = false;
+                    this.selectedCategory = null;
+                },
+                openCartModal() {
+                    this.showCartModal = true;
+                },
+                closeCartModal() {
+                    this.showCartModal = false;
+                },
+                removeFromCart(index) {
+                    this.cart.splice(index, 1);
+                },
+                getTotalPrice() {
+                    return this.cart.reduce((total, item) => {
+                        return total + parseInt(item.price.replace(/,/g, ''));
+                    }, 0).toLocaleString();
+                },
+                getCategoryProducts(categoryId) {
+                    // Har bir kategoriya uchun alohida mahsulotlar
+                    const categoryProducts = {
+                        1: [ // Sovutgichlar
+                            { id: 101, name: 'Samsung RF28K9070SG', description: 'No-frost, 28 cu.ft', price: '4,500,000', icon: 'fas fa-snowflake' },
+                            { id: 102, name: 'LG LFXS26973S', description: 'Smart ThinQ, 26 cu.ft', price: '3,800,000', icon: 'fas fa-snowflake' },
+                            { id: 103, name: 'Whirlpool WRB322DMBM', description: 'French Door, 22 cu.ft', price: '3,200,000', icon: 'fas fa-snowflake' }
+                        ],
+                        2: [ // Kir yuvish
+                            { id: 201, name: 'Samsung WF45K6500AV', description: '4.5 cu.ft, Steam', price: '2,800,000', icon: 'fas fa-tshirt' },
+                            { id: 202, name: 'LG WM3900HWA', description: '4.5 cu.ft, TurboWash', price: '2,500,000', icon: 'fas fa-tshirt' },
+                            { id: 203, name: 'Maytag MVWC465HW', description: '4.5 cu.ft, PowerWash', price: '2,200,000', icon: 'fas fa-tshirt' }
+                        ],
+                        3: [ // Televizorlar
+                            { id: 301, name: 'Samsung QN85Q80CAFXZA', description: '85" QLED 4K Smart TV', price: '12,500,000', icon: 'fas fa-tv' },
+                            { id: 302, name: 'LG OLED65C3PUA', description: '65" OLED 4K Smart TV', price: '8,900,000', icon: 'fas fa-tv' },
+                            { id: 303, name: 'Sony XR-55A80L', description: '55" OLED 4K Smart TV', price: '6,800,000', icon: 'fas fa-tv' },
+                            { id: 304, name: 'TCL 75C735', description: '75" QLED 4K Smart TV', price: '5,200,000', icon: 'fas fa-tv' },
+                            { id: 305, name: 'Hisense 65U7K', description: '65" ULED 4K Smart TV', price: '4,500,000', icon: 'fas fa-tv' }
+                        ],
+                        4: [ // Konditsionerlar
+                            { id: 401, name: 'Daikin FTXM35R', description: '12,000 BTU, Inverter', price: '2,900,000', icon: 'fas fa-wind' },
+                            { id: 402, name: 'Mitsubishi MSZ-LN25VG', description: '9,000 BTU, Inverter', price: '2,200,000', icon: 'fas fa-wind' },
+                            { id: 403, name: 'LG LP1419IVSM', description: '14,000 BTU, Dual Inverter', price: '3,100,000', icon: 'fas fa-wind' }
+                        ],
+                        5: [ // Mikroto'lqin
+                            { id: 501, name: 'Samsung MS23K3513AS', description: '0.9 cu.ft, Grill', price: '1,500,000', icon: 'fas fa-microchip' },
+                            { id: 502, name: 'LG MS2036IB', description: '0.7 cu.ft, Smart Inverter', price: '1,200,000', icon: 'fas fa-microchip' },
+                            { id: 503, name: 'Panasonic NN-SN936S', description: '2.2 cu.ft, Inverter', price: '1,800,000', icon: 'fas fa-microchip' }
+                        ],
+                        6: [ // Changyutgich
+                            { id: 601, name: 'Dyson V15 Detect', description: 'Laser dust detection', price: '2,100,000', icon: 'fas fa-broom' },
+                            { id: 602, name: 'Shark IZ300H', description: 'Cordless, 40 min runtime', price: '1,600,000', icon: 'fas fa-broom' },
+                            { id: 603, name: 'Bissell ICONpet', description: 'Pet hair removal', price: '1,300,000', icon: 'fas fa-broom' }
+                        ],
+                        7: [ // Mixer
+                            { id: 701, name: 'KitchenAid KSM150PSER', description: '5-Qt Stand Mixer', price: '850,000', icon: 'fas fa-blender' },
+                            { id: 702, name: 'Bosch MUM4405', description: '1000W, 5 speeds', price: '750,000', icon: 'fas fa-blender' },
+                            { id: 703, name: 'Hamilton Beach 62682', description: '6-Speed Hand Mixer', price: '450,000', icon: 'fas fa-blender' }
+                        ],
+                        8: [ // Kofe mashinalari
+                            { id: 801, name: 'Nespresso Vertuo Next', description: 'Kapsula tizimi, 19 bar', price: '1,800,000', icon: 'fas fa-coffee' },
+                            { id: 802, name: 'Keurig K-Elite', description: 'Single serve, 8 sizes', price: '1,200,000', icon: 'fas fa-coffee' },
+                            { id: 803, name: 'Breville Bambino Plus', description: 'Espresso machine', price: '2,500,000', icon: 'fas fa-coffee' }
+                        ]
+                    };
+                    return categoryProducts[categoryId] || [];
+                },
+                addToCart(product) {
+                    this.cart.push(product);
+                    // Simple notification
+                    alert(`${product.name} savatga qo'shildi!`);
+                },
+                sendTelegram() {
+                    if (!this.customerInfo.name || !this.customerInfo.phone || !this.customerInfo.address) {
+                        alert('Iltimos, barcha maydonlarni to\'ldiring!');
+                        return;
                     }
+                    
+                    if (this.cart.length === 0) {
+                        alert('Savat bo\'sh!');
+                        return;
+                    }
+                    
+                    // Buyurtma ma'lumotlarini tayyorlash
+                    let orderMessage = `🛒 *YANGI BUYURTMA*\n\n`;
+                    orderMessage += `👤 *Mijoz:* ${this.customerInfo.name}\n`;
+                    orderMessage += `📞 *Telefon:* ${this.customerInfo.phone}\n`;
+                    orderMessage += `📍 *Manzil:* ${this.customerInfo.address}\n\n`;
+                    orderMessage += `📦 *Mahsulotlar:*\n`;
+                    
+                    this.cart.forEach((item, index) => {
+                        orderMessage += `${index + 1}. ${item.name}\n`;
+                        orderMessage += `   ${item.description}\n`;
+                        orderMessage += `   💰 ${item.price} so'm\n\n`;
+                    });
+                    
+                    orderMessage += `💰 *Jami summa:* ${this.getTotalPrice()} so'm\n\n`;
+                    orderMessage += `⏰ *Vaqt:* ${new Date().toLocaleString('uz-UZ')}`;
+                    
+                    // Telegram Bot API orqali yuborish
+                    const botToken = '8226745808:AAFLmw797uEoBEJrYTi2vaPpHBVF-epQMjQ'; // O'z bot tokeningizni qo'ying
+                    const chatId = '-1003084723234'; // O'z chat IDingizni qo'ying
+                    
+                    const telegramUrl = `https://api.telegram.org/bot${botToken}/sendMessage`;
+                    
+                    fetch(telegramUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            chat_id: chatId,
+                            text: orderMessage,
+                            parse_mode: 'Markdown'
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.ok) {
+                            alert('Buyurtma muvaffaqiyatli yuborildi! Tez orada siz bilan bog\'lanamiz.');
+                            // Savatni tozalash
+                            this.cart = [];
+                            this.customerInfo = {
+                                name: '',
+                                phone: '',
+                                address: ''
+                            };
+                            this.closeCartModal();
+                        } else {
+                            alert('Xatolik yuz berdi. Iltimos, qaytadan urinib ko\'ring.');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error:', error);
+                        alert('Xatolik yuz berdi. Iltimos, qaytadan urinib ko\'ring.');
+                    });
+                },
+                submitForm() {
+                    // Simple form submission
+                    alert('Xabaringiz yuborildi! Tez orada siz bilan bog\'lanamiz.');
+                    this.form = {
+                        name: '',
+                        email: '',
+                        phone: '',
+                        message: ''
+                    };
                 }
             }
         }).mount('#app');
